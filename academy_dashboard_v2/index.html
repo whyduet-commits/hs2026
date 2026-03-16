@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>학원 주요지표 대시보드</title>
+  <div id="updateStamp" class="update-stamp">업데이트: 2026.03.16 14:30</div>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <section id="loginView" class="login-view">
+      <div class="login-card">
+        <div class="eyebrow">Internal Dashboard</div>
+        <h1>학원 주요지표 대시보드</h1>
+        <div id="updateStamp" class="update-stamp">업데이트: 2026.03.16 14:30</div>
+        <p>비밀번호를 입력하면 보고용 대시보드를 확인할 수 있습니다.</p>
+        <form id="loginForm" class="login-form">
+          <input id="passwordInput" type="password" placeholder="비밀번호 입력" autocomplete="off" />
+          <button type="submit">확인</button>
+        </form>
+        <div id="loginError" class="error-text"></div>
+      </div>
+    </section>
+
+    <section id="dashboardView" class="dashboard hidden">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">Performance Overview</div>
+          <h1>학원 주요지표 대시보드</h1>
+          <div id="updateStamp" class="update-stamp">업데이트: 2026.03.16 14:30</div>
+        </div>
+        <div class="topbar-meta">
+          <span class="pill">기본 보기: 실적 / 연간합계</span>
+          <button id="logoutBtn" class="ghost-btn">잠금</button>
+        </div>
+      </header>
+
+      <nav class="tabs">
+        <button class="tab active" data-tab="summary">연간 요약</button>
+        <button class="tab" data-tab="academy">학원별 분석</button>
+        <button class="tab" data-tab="admission">입결 현황</button>
+      </nav>
+
+      <section id="summaryTab" class="tab-panel active">
+        <div class="panel">
+          <div class="filters summary-filters">
+            <div class="field">
+              <label for="summaryYearRange">표시 연도</label>
+              <select id="summaryYearRange"></select>
+            </div>
+            <div class="field">
+              <label for="summaryMetricMode">표시 항목</label>
+              <select id="summaryMetricMode">
+                <option value="compact">핵심 4개</option>
+                <option value="full">전체 6개</option>
+              </select>
+            </div>
+            <div class="field wide">
+              <label>설명</label>
+              <div class="hint-box">전체 학원의 연간 주요 지표를 본부/학원/소계/전체합계 구조로 한 번에 확인합니다.</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="summaryKpis" class="kpi-grid"></div>
+
+        <div class="panel table-panel">
+          <div class="panel-header">
+            <div>
+              <h2>전체 학원 연간 실적 요약</h2>
+              <p>단위: 백만원. 음수 값은 파란색으로 강조됩니다.</p>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table id="summaryTable" class="matrix-table"></table>
+          </div>
+        </div>
+      </section>
+
+      <section id="academyTab" class="tab-panel">
+        <div class="panel">
+          <div class="filters academy-filters">
+            <div class="field">
+              <label for="academyYearSelect">연도</label>
+              <select id="academyYearSelect"></select>
+            </div>
+            <div class="field">
+              <label for="academyViewMode">보기 기준</label>
+              <select id="academyViewMode">
+                <option value="all">전체 학원 합계</option>
+                <option value="single">학원별</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="academySelect">학원</label>
+              <select id="academySelect" disabled></select>
+            </div>
+          </div>
+        </div>
+
+        <div id="academyKpis" class="kpi-grid"></div>
+
+        <div class="two-col">
+          <div class="panel chart-panel">
+            <div class="panel-header">
+              <div>
+                <h2>월별 매출 / 조정영업이익 추이</h2>
+                <p id="lineChartLabel">선택한 조건의 월별 흐름입니다.</p>
+              </div>
+            </div>
+            <div id="lineChart" class="chart-box"></div>
+          </div>
+          <div class="panel chart-panel">
+            <div class="panel-header">
+              <div>
+                <h2>학원별 조정영업이익 비교</h2>
+                <p id="barChartLabel">선택 연도 기준 연간 합계입니다.</p>
+              </div>
+            </div>
+            <div id="barChart" class="chart-box"></div>
+          </div>
+        </div>
+
+          <div class="panel table-panel">
+    <div class="panel-header">
+      <div>
+        <h2>연간 합계 표</h2>
+        <p id="annualTableLabel">선택한 조건의 연간 요약입니다.</p>
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table id="annualTable" class="simple-table"></table>
+    </div>
+  </div>
+
+  <div class="panel table-panel">
+    <div class="panel-header">
+      <div>
+        <h2>월별 상세 표</h2>
+        <p id="monthlyTableLabel">월별 상세 손익 데이터입니다.</p>
+      </div>
+    </div>
+            <div class="table-scroll">
+              <table id="monthlyTable" class="simple-table"></table>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="admissionTab" class="tab-panel">
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>입결 현황</h2>
+              <p>2026 시트를 기준으로 원형에 가깝게 표시합니다.</p>
+            </div>
+          </div>
+          <div id="admissionTableWrap" class="table-scroll"></div>
+        </div>
+      </section>
+
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
